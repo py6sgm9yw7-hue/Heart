@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Секретное сообщение</title>
+<meta name="claude:search" content="Романтичная открытка-сюрприз: терминал на чёрном фоне, кнопка секретного сообщения и сердце из фраз «я тебя люблю» на разных языках.">
+<style>
+:root{color-scheme:dark;--bg:#000;--fg:#eee;--red:#e0264f;--ok:#3ddc84;--btn:#8a0526}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.6 ui-monospace,Menlo,monospace}
+#t{box-sizing:border-box;height:100%;padding:0 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+#sys{color:var(--red)}b{color:var(--ok)}
+button{align-self:flex-start;background:var(--btn);color:var(--fg);border:1px solid var(--red);padding:14px 22px;font:bold 13px ui-monospace,monospace}
+#more[hidden],#t[hidden]{display:none}#more{display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.05)}28%{transform:scale(1.01)}}
+@media(prefers-reduced-motion:reduce){canvas{animation:none!important}}
+</style></head><body>
+<div id="t"><div id="sys"></div><div id="st">[status]</div>
+<div id="more" hidden><p><i>&gt; Секретное сообщение для тебя, открой его</i></p><button>🔒 СЕКРЕТНОЕ СООБЩЕНИЕ</button><p><small>(или просто нажми в любом месте)</small></p></div></div>
+<canvas id="c" hidden></canvas>
+<script>
+const s="[system] Initializing heart.PROTOCOL_v2.0...";let i=0;
+const k=setInterval(()=>{sys.textContent=s.slice(0,++i);if(i>=s.length){clearInterval(k);st.innerHTML="[status] <b>READY</b>";more.hidden=false}},45);
+const W=["Я тебя люблю","I love you","Te amo","Ti amo","Je t’aime","Ich liebe dich","Kocham cię","Jag älskar dig","Ik hou van jou","Eu te amo","Seni seviyorum","Anh yêu em","Aku cinta kamu","愛してる","我爱你","사랑해","S’ayapo","ฉันรักคุณ","मैं तुमसे प्यार करता हूँ","Я тебе кохаю","Я цябе кахаю","Мен сені жақсы көремін","Мен сени сүйөм","Men seni sevaman","Мин һине яратам","Мин сине яратам","Ман туро дӯст медорам","Mən səni sevirəm","Ես սիրում եմ քեզ","მე შენ მიყვარხარ","أنا أحبك","دوستت دارم","אני אוהב אותך","Volim te","Обичам те","Те сакам","Ljubim te","Miluji tě","Ľúbim ťa","Te iubesc","Szeretlek","Es tevi mīlu","Aš tave myliu","Ma armastan sind","Minä rakastan sinua","Jeg elsker dig","Jeg elsker deg","Ég elska þig","T’estimo","Maite zaitut","Quérote","Ti voglio bene","Të dua","Σ’ αγαπώ","Is breá liom thú","Rwy’n dy garu di","Inħobbok","Ek is lief vir jou","Nakupenda","Ina son ka","Mo nifẹ rẹ","Ngiyakuthanda","Ndiyakuthanda","Mahal kita","Saya cintakan kamu","Aku tresna kowe","Aloha wau iā ‘oe","Mi amas vin","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","म तिमीलाई माया गर्छु","मी तुझ्यावर प्रेम करतो","ချစ်တယ်","ខ្ញុំស្រលាញ់អ្នក","ຂ້ອຍຮັກເຈົ້າ","Би чамд хайртай","እወድሃለሁ"];
+function go(){
+ t.hidden=true;c.hidden=false;
+ const w=innerWidth,h=innerHeight,d=devicePixelRatio||1,x=c.getContext("2d");c.width=w*d;c.height=h*d;x.scale(d,d);
+ const R=Math.min(w*.94/32,h*.85/30),placed=[],list=[];
+ const pt=(a,k)=>[w/2+16*Math.sin(a)**3*R*k,h/2-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)+2.5)*R*k];
+ const font=n=>`bold ${n}px sans-serif`;
+ function add(px,py,size){
+  const word=W[list.length%W.length];x.font=font(size);const tw=x.measureText(word).width;
+  const r=[px-tw/2,py-size/2,px+tw/2,py+size/2];
+  if(r[0]<0||r[2]>w||placed.some(q=>r[0]<q[2]+2&&r[2]>q[0]-2&&r[1]<q[3]&&r[3]>q[1]))return;
+  placed.push(r);list.push({word,px,py,size});
+ }
+ const base=Math.max(6,R*.7);
+ for(let k=1,L=0;k>.05;k-=.085,L++)
+  for(let n=0;n<360;n++){const a=Math.PI+n/360*2*Math.PI;add(...pt(a,k),base*(L?.8+Math.random()*.35:1))}
+ for(let n=0;n<5000;n++){const a=Math.random()*2*Math.PI;add(...pt(a,Math.sqrt(Math.random())),Math.max(6,base*.7))}
+ const draw=(o,col,glow)=>{x.font=font(o.size);x.textAlign="center";x.textBaseline="middle";x.shadowColor=col;x.shadowBlur=glow;x.fillStyle=col;x.fillText(o.word,o.px,o.py)};
+ const start=performance.now(),step=Math.min(45,11000/list.length),fresh=[];let j=0;
+ (function frame(now){
+  while(j<list.length&&j*step<=now-start)fresh.push({o:list[j++],at:now});
+  x.clearRect(0,0,w,h);
+  for(let n=0;n<j;n++)draw(list[n],"#e0264f",4);
+  for(const f of fresh)if(now-f.at<400)draw(f.o,"#fff",12);
+  if(j<list.length||now-fresh[fresh.length-1].at<400)requestAnimationFrame(frame);
+  else c.style.animation="beat 1.2s ease-in-out infinite";
+ })(start);
+}
+t.onclick=go;
+</script></body></html>
